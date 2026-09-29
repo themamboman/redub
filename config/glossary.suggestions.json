@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-09-29T01:12:25.197Z",
-  "project": "shaolintest",
+  "generatedAt": "2026-09-24T02:03:15.328Z",
+  "project": "kungfutest1",
   "names": [
     {
       "source": "包拯",
@@ -152,15 +152,6 @@
         5,
         6,
         12
-      ]
-    },
-    {
-      "source": "南少林",
-      "latin": "South Shaolin",
-      "kind": "place",
-      "inGlossary": false,
-      "seenIn": [
-        1
       ]
     },
     {
