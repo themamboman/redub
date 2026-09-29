@@ -1,0 +1,333 @@
+{
+  "$comment": [
+    "Every Alibaba Cloud Model Studio model ID lives here, never in code.",
+    "All IDs below were verified against the current international docs at",
+    "alibabacloud.com/help/en/model-studio (checked 2026-09-15) for the",
+    "Singapore / ap-southeast-1 region. If you change region, re-verify:",
+    "model availability differs between Singapore and Beijing."
+  ],
+
+  "endpoints": {
+    "$comment": [
+      "URLs are built as https://<host><path>. The host comes from DASHSCOPE_HOST",
+      "when set, else defaultHost below. Paths are identical across hosts, so they",
+      "are listed once and are API facts rather than deployment choices.",
+      "",
+      "  dashscope-intl.aliyuncs.com                     shared international host",
+      "  <workspaceId>.ap-southeast-1.maas.aliyuncs.com  workspace-scoped Singapore host",
+      "",
+      "Alibaba is migrating toward the workspace-scoped hosts but documents the",
+      "shared one as remaining fully functional, so it stays the default because",
+      "it needs no extra configuration. `redub doctor` reports which is in use."
+    ],
+    "defaultHost": "dashscope-intl.aliyuncs.com",
+
+    "paths": {
+      "compatibleMode": "/compatible-mode/v1",
+      "asrTranscription": "/api/v1/services/audio/asr/transcription",
+      "asrSync": "/api/v1/services/aigc/multimodal-generation/generation",
+      "tasks": "/api/v1/tasks",
+      "ttsSynthesis": "/api/v1/services/aigc/multimodal-generation/generation",
+      "voiceCustomization": "/api/v1/services/audio/tts/customization"
+    }
+  },
+
+  "llm": {
+    "model": "qwen3.8-max",
+    "$verified": "Confirmed: 1M context, thinking mode, structured output. Snapshot alias qwen3.8-max-0902.",
+    "temperature": 0.3,
+    "maxRetries": 1
+  },
+
+  "asr": {
+    "provider": "auto",
+    "$providerOptions": [
+      "auto = filetrans when the selected STORAGE_PROVIDER is fully configured, else chunked",
+      "filetrans | chunked | whisperLocal"
+    ],
+
+    "filetrans": {
+      "model": "qwen-audio-3.0-asr-flash-filetrans",
+      "$verified": [
+        "Offline HTTP, async (X-DashScope-Async: enable), re-verified 2026-09-15.",
+        "Speaker diarization supported, MONO AUDIO ONLY; redub uploads a mono",
+        "16 kHz downmix for that reason. Sentence and word timestamps are",
+        "permanently enabled and cannot be turned off. All times are in ms.",
+        "Limits: <=2 GB, <=12 h, and <=2 h when diarization is on.",
+        "Requires a publicly accessible file URL, exactly 1 URL per request.",
+        "The `parameters` object must always be sent, even when empty: omitting",
+        "it submits successfully and then fails recognition.",
+        "Singapore price $0.000035/sec of detected speech, 36000 sec free quota.",
+        "Result arrives as a signed URL valid 24 h, not inline in the poll."
+      ],
+
+      "$languageHints": [
+        "IMPORTANT: 'yue' is NOT a valid code for this model. Its documented list",
+        "of 30 codes has no 'yue'; Cantonese is covered by 'zh', which the model",
+        "card describes as Chinese incl. Cantonese, Wu, Hokkien, Hakka and more.",
+        "Verified identical in the English and Chinese docs, so not a translation",
+        "gap. ('yue' is valid for paraformer-v2 and the qwen3-asr family, which is",
+        "where the confusion comes from.) At most 4 hints; extras are ignored."
+      ],
+      "languageHints": ["zh"],
+
+      "diarizationEnabled": true,
+      "$speakerCount": [
+        "Optional hint passed as --speakers, range 2-100. Guides the algorithm",
+        "only; it does not pin the result to that count. Omitted = auto-detect."
+      ]
+    },
+
+    "chunked": {
+      "model": "qwen-audio-3.0-asr-flash",
+      "$verified": [
+        "Offline HTTP, synchronous. IMPLEMENTED AND EXERCISED LIVE 2026-09-15;",
+        "the notes below marked MEASURED come from real responses, not the docs.",
+        "Input shape is input.messages[].content[].input_audio.data, holding",
+        "either a URL or a 'data:audio/ogg;base64,...' URI. parameters.format is",
+        "required and is a closed set (wav, mp3, opus).",
+        "NO speaker diarization, so this path yields UNKNOWN speakers only.",
+        "Limits: <=5 min per request everywhere; size is documented as 10 MB on",
+        "the API reference and user guide but 2 GB in one spec table. Budget for",
+        "10 MB of BASE64, so roughly 7 MB of raw audio."
+      ],
+
+      "$measured": [
+        "Three findings that the docs do not convey and that shape the client:",
+        "",
+        "1. `output.sentence` is ONE object spanning the entire request, not one",
+        "   per utterance. A 2-minute chunk comes back as a single 'sentence'",
+        "   0.12-120.9s. Taking begin_time/end_time at face value therefore gives",
+        "   one unusable segment per chunk. Real per-word timings sit underneath",
+        "   in words[], so redub rebuilds utterance boundaries from those, cutting",
+        "   at sentence punctuation and at pauses. That produced 38 sensible",
+        "   segments (median 2.1s, none overlong) from the same response.",
+        "",
+        "2. `speaker_id` is present but NULL on every sentence and word, rather",
+        "   than being omitted. Naive numeric coercion turns null into 0 and",
+        "   invents a speaker_0 for the whole film; null must map to undefined.",
+        "",
+        "3. Word tokens carry their own spacing and are sometimes subword pieces:",
+        "   'Instead', ' of', ' ', 'a', ' dead' and 'F', 'asc', 'inating'. They",
+        "   must be concatenated VERBATIM. Inserting separators gives 'F asc",
+        "   inating' and \"they ' ve\"; dropping the standalone ' ' tokens gives",
+        "   'ofa'. Fields are also duplicated at the top level and under `output`.",
+        "",
+        "Transcription quality on English dialogue over score was excellent."
+      ],
+      "$languageHints": "As with filetrans, use 'zh' for Cantonese, not 'yue'.",
+      "languageHints": ["zh"],
+
+      "$chunking": [
+        "Chunks are cut inside detected silence rather than at exact 5-minute",
+        "marks: a cut through a word loses it, since neither side has enough of",
+        "it to recognise. maxChunkBytes applies to the BASE64 payload, which is",
+        "4/3 the size of the file, and redub checks that before sending.",
+        "Chunks are encoded as Opus because the sync model's required `format`",
+        "parameter only accepts wav, mp3 or opus - FLAC is not an option here."
+      ],
+      "maxChunkSeconds": 270,
+      "maxChunkBytes": 9500000,
+      "bitrateKbps": 32
+    },
+
+    "$syncAlternative": {
+      "$model": "qwen3-asr-flash",
+      "$verdict": [
+        "Selectable on the chunked path via --model qwen3-asr-flash --language yue.",
+        "NOT the default. Documented 2026-09-16 from the international Qwen-ASR",
+        "API reference. Same endpoint as qwen-audio-3.0-asr-flash",
+        "(/api/v1/services/aigc/multimodal-generation/generation), different body.",
+        "",
+        "  IT HAS      'yue' as a real language code (parameters.asr_options.language,",
+        "              a single string). zh is Mandarin/Sichuanese/Minnan/Wu and",
+        "              excludes Cantonese. Per-response language and emotion labels.",
+        "  IT LACKS    speaker diarization, hotwords, prompt context, AND documented",
+        "              word-level timestamps. A chunk therefore becomes one untimed",
+        "              span unless the live response surprises us.",
+        "",
+        "Limits: 5 minutes / 10 MB, unanimous across the overview, user guide and",
+        "API reference (unlike qwen-audio, whose spec table still says 2 GB).",
+        "The 10 MB cap is on the BASE64 payload, so keep sources under ~7.5 MB.",
+        "Singapore price is identical to qwen-audio-3.0-asr-flash: $0.000035/sec,",
+        "36000 sec free. Diarization unsupported across the whole Qwen-ASR family.",
+        "",
+        "Timestamps are explicitly unsupported, not merely missing from the example:",
+        "the user guide lists every model that returns them and omits this one,",
+        "and tells you to use qwen3-asr-flash-filetrans if you need them.",
+        "",
+        "Hotwords/vocabulary_id/context: omitted from all three accuracy-boost",
+        "lists. The API reference nevertheless documents an optional system",
+        "message for 'background text and entity glossaries'. Treat that as",
+        "untested; it is not the same protocol as qwen-audio's vocabulary map.",
+        "",
+        "Wire: content is [{audio: dataUri}] not input_audio.data; language is not",
+        "language_hints; response is output.choices[0].message.content[].text.",
+        "Only audio/wav and audio/mpeg are named as data-URI prefixes; ogg/opus",
+        "are on the container list. Live 2026-09-16: data:audio/ogg;base64 (Opus)",
+        "was accepted."
+      ],
+      "$measured": [
+        "Live 2026-09-16 on st2 (English dialogue, 121s). language=yue is ACCEPTED.",
+        "The response annotation language is also 'yue', but the API reference says",
+        "that field echoes the request parameter when one was sent, so it is not",
+        "evidence of detection.",
+        "A 20s probe came back as written Chinese that paraphrases the English",
+        "('而不是一個死寂的月球...'), i.e. the yue pin on English audio did not",
+        "transcribe English, it invented Cantonese/Chinese text.",
+        "The full 121s request with the same pin came back in English, with no",
+        "word timings, so the whole clip is one 0-120.9s span. Do not use this",
+        "model as the segmenter; A/B it for text only."
+      ]
+    },
+
+    "$alternativeConsidered": {
+      "$model": "qwen3-asr-flash-filetrans",
+      "$verdict": [
+        "NOT implemented. Researched 2026-09-15 against the international docs to",
+        "compare Cantonese accuracy. The trade-off is clean and it is not about",
+        "price or limits, which are identical ($0.000035/sec, 36000 sec free,",
+        "2 GB, 12 h, same 17 formats, same endpoint path and async header):",
+        "",
+        "  IT HAS      'yue' as a real language code, with Cantonese explicitly",
+        "              split OUT of 'zh' (the opposite of the model we use). Also",
+        "              per-sentence language and emotion labels, and a flat 12 h",
+        "              limit with no 2 h diarization cliff.",
+        "  IT LACKS    speaker diarization entirely. No diarization_enabled, no",
+        "              speaker_count, and speaker_id never appears in its result.",
+        "              Also no hotwords and no prompt context, so glossary biasing",
+        "              is impossible.",
+        "",
+        "Losing diarization is a real regression for a film, where knowing which",
+        "character speaks each line is most of the point. So this would be a",
+        "per-job alternative, never the default.",
+        "",
+        "No doc compares accuracy between the two families, and the overview page",
+        "recommends qwen-audio-3.0-asr-flash-filetrans for offline work generally,",
+        "reserving qwen3 only for emotion recognition. Its richer Chinese-dialect",
+        "prose (Hong Kong accent, Guangdong/Guangxi) arguably points the other way",
+        "from the 'yue' code. Only an A/B on real audio can settle it."
+      ],
+      "$clientChangesRequired": [
+        "Four wire differences, so this needs an adapter and not a model-string swap:",
+        "  1. input.file_urls (array)      -> input.file_url (string)",
+        "  2. parameters.language_hints[]  -> parameters.language (single string),",
+        "     with a different code table: 'fil' not 'tl', and 'yue' available.",
+        "  3. output.results[0].transcription_url -> output.result.transcription_url",
+        "     and usage.duration -> usage.seconds",
+        "  4. result properties{...} -> audio_info{format, sample_rate}; loses",
+        "     content_duration_in_milliseconds and speaker_id; gains per-sentence",
+        "     language and emotion.",
+        "The transcripts[].sentences[].begin_time/end_time/text spine and the",
+        "millisecond units are unchanged, so docToSentences could be shared behind",
+        "two thin adapters.",
+        "",
+        "Two further traps: enable_words defaults to false and changes SENTENCE",
+        "SEGMENTATION as well as timestamp level (VAD only vs VAD plus",
+        "punctuation), and Cantonese is not in its word-timestamp language list.",
+        "A 'corpus' parameter appears commented out in the doc samples but is not",
+        "in the parameter table; treat it as unsupported."
+      ]
+    },
+
+    "whisperLocal": {
+      "model": "large-v3",
+      "language": "yue",
+      "computeType": "int8",
+      "device": "cpu",
+      "beamSize": 5
+    }
+  },
+
+  "tts": {
+    "defaultMode": "clone-instruct",
+    "$modeSupport": [
+      "IMPORTANT, verified 2026-09-16 against help.aliyun.com/en/model-studio/tts-model:",
+      "preset -> qwen3-tts-instruct-flash (HTTP): instructions SUPPORTED, system voices only.",
+      "clone  -> qwen3-tts-vc-2026-01-22 (HTTP): cloning supported, instructions NOT supported.",
+      "design -> qwen3-tts-vd-2026-01-26 (HTTP): designed voices only, instructions NOT supported.",
+      "qwen-audio-3.0-tts-flash (WebSocket): voice cloning SUPPORTED, voice design UNSUPPORTED,",
+      "  instruction control SUPPORTED for system voices and cloned voices (parameter `instruction`).",
+      "  Singapore synthesis is WebSocket, not the HTTP multimodal endpoint redub uses today.",
+      "  CosyVoice/Qwen-Audio voice design (voice-enrollment) is Beijing-only.",
+      "Wired: clone-instruct -> qwen-audio-3.0-tts-flash over WebSocket (run-task / continue-task / finish-task),",
+      "  parameter `instruction` (not `instructions`). Voice design is still unsupported on this model."
+    ],
+
+    "preset": {
+      "model": "qwen3-tts-instruct-flash",
+      "supportsInstructions": true,
+      "languageType": "English",
+      "optimizeInstructions": true,
+      "maxCharsPerRequest": 600
+    },
+
+    "clone": {
+      "model": "qwen3-tts-vc-2026-01-22",
+      "supportsInstructions": false,
+      "enrollment": {
+        "model": "qwen-voice-enrollment",
+        "action": "create",
+        "audioInput": "base64",
+        "$sampleRequirements": {
+          "channels": "mono",
+          "minSampleRate": 24000,
+          "recommendedSeconds": [10, 20],
+          "maxSeconds": 60,
+          "maxBytes": 10485760,
+          "formats": ["wav16", "mp3", "m4a"],
+          "$note": "Billed $0.01 per voice. Cantonese is NOT in the qwen-voice-enrollment language list; en is used."
+        },
+        "language": "en"
+      }
+    },
+
+    "design": {
+      "model": "qwen3-tts-vd-2026-01-26",
+      "supportsInstructions": false,
+      "enrollment": {
+        "model": "qwen-voice-design",
+        "action": "create",
+        "language": "en",
+        "sampleRate": 24000,
+        "responseFormat": "wav"
+      }
+    },
+
+    "cloneInstruct": {
+      "model": "qwen-audio-3.0-tts-flash",
+      "supportsInstructions": true,
+      "instructionParam": "instruction",
+      "format": "pcm",
+      "sampleRate": 24000,
+      "maxCharsPerRequest": 600,
+      "enrollment": {
+        "model": "voice-enrollment",
+        "action": "create_voice",
+        "audioInput": "url",
+        "language": "en",
+        "maxPromptAudioLength": 20,
+        "enablePreprocess": true,
+        "$sampleRequirements": {
+          "channels": "mono",
+          "minSampleRate": 24000,
+          "recommendedSeconds": [10, 20],
+          "maxSeconds": 20,
+          "formats": ["wav"],
+          "$note": "Singapore create_voice takes a public URL, not base64. redub uploads the clone-sample via R2/OSS."
+        }
+      }
+    },
+
+    "$systemVoices": {
+      "$comment": "Voices available on qwen3-tts-instruct-flash. All support English.",
+      "female": ["Cherry", "Serena", "Chelsie", "Momo", "Vivian", "Maia", "Bella"],
+      "male": ["Ethan", "Moon", "Kai", "Nofish"],
+      "$flashOnly": [
+        "Jennifer, Ryan, Katerina, Aiden, Eldric Sage and the dialect voices",
+        "Jada/Dylan/Sunny exist on qwen3-tts-flash but NOT on instruct-flash,",
+        "so they cannot be combined with per-line instructions."
+      ]
+    }
+  }
+}

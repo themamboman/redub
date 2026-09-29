@@ -1,0 +1,16 @@
+# redub Python dependencies: local speaker embeddings (diarize-check).
+#
+# Installed into its own environment, python/.venv-embed:
+#   .\python\setup_venv.ps1 -Embed
+#
+# Isolated from the DirectML separation venv. SpeechBrain/ECAPA pulls CPU
+# torch; onnxruntime-directml cannot share a site-packages with that stack.
+
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchaudio
+speechbrain>=1.0.0
+soundfile>=0.12.1
+numpy>=1.26,<3
+scikit-learn>=1.3
+pyannote.audio>=4.0.0

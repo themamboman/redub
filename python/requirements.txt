@@ -1,0 +1,60 @@
+# redub Python dependencies: stem separation (stage 3).
+#
+# Build this environment with python/setup_venv.ps1 rather than pip directly.
+#
+# The optional local-ASR fallback lives in a SEPARATE environment
+# (python/.venv-whisper, see requirements-whisper.txt) specifically to keep this
+# one free of plain onnxruntime. faster-whisper declares an unconditional
+# `onnxruntime<2,>=1.14` dependency, and onnxruntime, onnxruntime-directml and
+# onnxruntime-gpu all provide the same `onnxruntime` module and cannot coexist.
+# With both in one environment, whichever pip wrote last wins; when that was
+# plain onnxruntime, DirectML silently disappeared and separation ran about 6x
+# slower with no error. Splitting the environments removes the conflict at the
+# source instead of repairing it afterwards.
+#
+# torch pulls a large wheel; on Windows the default index already serves a CPU
+# build. If pip tries to fetch a CUDA build you do not want:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# --- Separation backend ---
+# Ships the MDX-Net and BS-RoFormer vocal models via its model registry.
+#
+# Deliberately installed with NO extra. audio-separator offers [cpu], [dml] and
+# [gpu] extras that pull onnxruntime, onnxruntime-directml and onnxruntime-gpu
+# respectively, so the extra is left off and the runtime is pinned below.
+# ([dml] would also pull torch_directml, which this project does not need: the
+# ONNX provider is overridden directly in separate.py.)
+audio-separator>=0.28.0
+
+# ONNX Runtime with the DirectML execution provider.
+#
+# The single most important dependency for separation speed here. Measured on the
+# reference machine (i7-2600 without AVX2, Radeon R9 270X 4 GB), MDX-Net ran at
+# 2.58x realtime on CPU versus 0.43x realtime on DirectML, a ~6x speedup, with
+# output verified against the CPU reference at 79.9 dB SNR on the vocal stem and
+# 93.9 dB on the background stem.
+#
+# Pinned exactly, because a version bump that drops the DirectML provider costs
+# that 6x silently. `redub doctor` fails if a conflicting ONNX Runtime ever
+# appears here. Manual repair:
+#   pip uninstall -y onnxruntime onnxruntime-gpu
+#   pip install --force-reinstall --no-deps onnxruntime-directml==1.24.4
+# The force-reinstall matters because uninstalling onnxruntime removes DLLs the
+# two packages share.
+#
+# Windows + DirectX 12 only. On Linux/macOS this resolves to plain onnxruntime;
+# swap in onnxruntime-gpu for CUDA, as in the remote GPU section of the README.
+onnxruntime-directml==1.24.4 ; sys_platform == "win32"
+onnxruntime>=1.17 ; sys_platform != "win32"
+
+# audio-separator 0.47.0 imports audioread in uvr_lib_v5/spec_utils.py but does
+# not declare it, so importing Separator fails without this. Remove once the
+# upstream metadata is fixed.
+audioread>=3.0.1
+
+# Fallback backend, selected by config.separation.backend = "demucs".
+demucs>=4.0.1
+
+# Shared audio IO.
+soundfile>=0.12.1
+numpy>=1.26,<3

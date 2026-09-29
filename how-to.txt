@@ -1,0 +1,33 @@
+Redub:
+
+
+Based on how Cursor built the CLI, a full film goes through the same stages, with two stops where you review before continuing. From J:\dev\redub:
+
+1. Create the project:
+
+npm run redub -- init zufilm "J:\Videos\Zu Warriors.mkv"
+
+Leave off --start/--duration to process the whole film. If the file has multiple audio tracks, make sure the Cantonese one is selected. 
+Ask Cursor whether init or extract has a track option, since DVD rips usually include several.
+
+2. Run until the first stop:
+
+npm run redub -- run zufilm
+
+This extracts audio, separates, transcribes with diarization, and stops at the review step. For a Cantonese film, pass --language zh if the project isn't already set to it.
+
+3. Review. Name speakers in projects/zufilm/speakers.map.csv, fix speakers or text in segments.review.csv using the per-speaker samples, then:
+
+npm run redub -- import-review zufilm
+
+4. Run again to the voice plan:
+
+npm run redub -- run zufilm
+
+It stops after plan-voices. Check speakers.json, adjust which characters get clones versus presets, then enroll:
+
+npm run redub -- enroll-voices zufilm
+
+5. Finish:v 
+
+npm run redub -- run zufilm

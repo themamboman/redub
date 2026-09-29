@@ -1,0 +1,25 @@
+# redub Python dependencies: optional local ASR fallback (stage 4).
+#
+# Installed into its own environment, python/.venv-whisper:
+#   .\python\setup_venv.ps1 -Whisper
+#
+# Kept separate from the separation environment on purpose. faster-whisper
+# declares an unconditional `onnxruntime<2,>=1.14` dependency for its VAD, and
+# onnxruntime conflicts with onnxruntime-directml: both provide the same
+# `onnxruntime` module, so installing them together leaves whichever pip wrote
+# last in charge. When that was plain onnxruntime, DirectML silently vanished and
+# stem separation ran about 6x slower with no error at all. Two environments make
+# that conflict structurally impossible rather than something a setup script has
+# to keep repairing.
+#
+# Only needed when models.json sets asr.provider to "whisperLocal", or when the
+# cloud ASR result for Cantonese is unsatisfactory. Skip it entirely if you only
+# use the cloud ASR path.
+
+# Plain onnxruntime here is correct and expected: this environment never runs
+# stem separation, so it has no reason to want DirectML.
+faster-whisper>=1.0.3
+
+# Shared audio IO, matching the separation environment.
+soundfile>=0.12.1
+numpy>=1.26,<3

@@ -1,0 +1,52 @@
+{
+  "$comment": [
+    "Edit freely. Everything here is injected into the translation system prompt.",
+    "Use it to lock down proper nouns the LLM would otherwise render",
+    "inconsistently across a 1500-line film.",
+    "",
+    "It is also used TWICE. Stage 4 turns the source-language side into ASR",
+    "hotwords, which biases recognition toward names it would otherwise mangle.",
+    "That only works for entries where the source spelling is knowable, so:",
+    "",
+    "  \"丁引\": \"Ting Yan\"                  key is the source spelling, used as-is",
+    "  \"Ting Yan\": { \"zh\": \"丁引\" }        key is romanized, zh gives the source",
+    "  \"Ting Yan\": \"Ting Yan\"              English only, IGNORED by stage 4",
+    "",
+    "Add \"weight\" to an object entry to override the hotword strength: 1-5, or",
+    "50 for a super hotword (at most 50 of those). Defaults are 4 for characters,",
+    "3 for places and techniques, 2 for terms.",
+    "",
+    "Getting a name mistranscribed is expensive: it propagates through",
+    "translation into every line that mentions the character. Filling this in",
+    "before stage 4 is the cheapest quality win in the pipeline."
+  ],
+
+  "characters": {
+    "$example": "Source name -> the English spelling to always use",
+    "丁引": "Ting Yan",
+    "諦如": "Dai Yu",
+    "$weightExample": "Use the object form to bias a name harder:",
+    "Hsiao Yu": { "zh": "曉如", "en": "Hsiao Yu", "weight": 50 }
+  },
+
+  "places": {
+    "蜀山": "Zu Mountain"
+  },
+
+  "techniques": {
+    "$comment": "Martial arts moves, spells, weapon names.",
+    "天雷劍": "Heaven's Thunder Sword"
+  },
+
+  "terms": {
+    "$comment": "Honorifics, forms of address, recurring idioms.",
+    "師父": "Master"
+  },
+
+  "styleNotes": [
+    "This is a 1983 Hong Kong fantasy wuxia film. Keep dialogue punchy and speakable.",
+    "Prefer contractions and short clauses over formal prose.",
+    "Do not translate exclamations literally; use natural English equivalents.",
+    "Never add content that is not implied by the source line."
+  ]
+}

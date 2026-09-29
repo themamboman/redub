@@ -1,0 +1,156 @@
+{
+  "$comment": "Tunables. Model IDs live in models.json, not here.",
+
+  "ffmpeg": {
+    "$comment": [
+      "Resolution order is env (FFMPEG_PATH/FFPROBE_PATH), then these, then PATH.",
+      "Leave null to skip this level. On this machine PATH points at a 2020",
+      "build with no ffprobe, so do not rely on it."
+    ],
+    "ffmpegPath": null,
+    "ffprobePath": null
+  },
+
+  "python": {
+    "$comment": [
+      "Leave pythonPath null to prefer venvDir, then fall back to `python` on PATH.",
+      "",
+      "Two environments, deliberately. faster-whisper depends on plain onnxruntime,",
+      "which cannot coexist with the onnxruntime-directml build that separation needs:",
+      "both provide the same module, so the last one installed wins and DirectML",
+      "silently disappears, costing about 6x on stage 3. Keeping the optional local",
+      "ASR fallback in its own environment makes that conflict impossible.",
+      "Build them with: .\\python\\setup_venv.ps1   and   .\\python\\setup_venv.ps1 -Whisper"
+    ],
+    "pythonPath": null,
+    "venvDir": "python/.venv",
+    "whisperVenvDir": "python/.venv-whisper",
+    "embedVenvDir": "python/.venv-embed"
+  },
+
+  "audio": {
+    "extractSampleRate": 44100,
+    "extractChannels": 2,
+    "workSampleRate": 44100
+  },
+
+  "separation": {
+    "$benchmark": [
+      "Measured on this machine (i7-2600, no AVX2, Radeon R9 270X 4GB),",
+      "30s of 44.1kHz stereo audio, and extrapolated to a 113-minute film:",
+      "  MDX-Net UVR-MDX-NET-Voc_FT  DirectML   0.43x realtime  (13s)   ~49 min",
+      "  MDX-Net UVR-MDX-NET-Voc_FT  CPU        2.58x realtime  (78s)   ~4.9 h",
+      "  demucs htdemucs             CPU        2.87x realtime  (86s)   ~5.4 h",
+      "  demucs htdemucs_ft          CPU        ~11x realtime           ~21 h",
+      "  BS-RoFormer                 CPU        >34x realtime           ~65 h",
+      "",
+      "MDX-Net on DirectML is the default: it is the only option faster than",
+      "realtime here, and its output was verified against the CPU reference at",
+      "79.9 dB SNR on the vocal stem and 93.9 dB on the background stem.",
+      "",
+      "BS-RoFormer separates better but is only sane on a rented GPU. For that,",
+      "see the remote separation section of the README and use `redub separate-only`."
+    ],
+    "backend": "audio-separator",
+    "$backendOptions": ["audio-separator", "demucs"],
+    "audioSeparatorModel": "UVR-MDX-NET-Voc_FT.onnx",
+    "$audioSeparatorModelOptions": [
+      "UVR-MDX-NET-Voc_FT.onnx                      fast, DirectML-capable, the default",
+      "UVR-MDX-NET-Inst_HQ_3.onnx                   instrumental-focused variant",
+      "model_bs_roformer_ep_317_sdr_12.9755.ckpt    best quality, GPU only, torch not ONNX"
+    ],
+    "audioSeparatorModelDir": ".cache/separator-models",
+    "demucsModel": "htdemucs",
+    "$demucsModelOptions": ["htdemucs", "htdemucs_ft", "mdx_extra"],
+
+    "$device": [
+      "auto prefers CUDA, then DirectML, then CPU. Note that BS-RoFormer is a",
+      "torch checkpoint, so it uses CUDA and ignores DirectML; only the .onnx",
+      "MDX-Net models benefit from DirectML."
+    ],
+    "device": "auto",
+    "$deviceOptions": ["auto", "directml", "cuda", "cpu"],
+
+    "$chunking": [
+      "Long inputs are separated in chunks and stitched with a linear crossfade.",
+      "chunkSeconds 0 derives the length from detected VRAM (396s on a 4GB card).",
+      "Per-chunk stems are cached next to the output stems, so an interrupted run",
+      "resumes instead of restarting. Chunking does shift results slightly, since",
+      "MDX-Net framing depends on where audio starts: versus a single pass, 30s",
+      "chunks measured 11.8 dB SNR and 60s chunks 14.9 dB on the dialogue stem,",
+      "improving as chunks grow. Seam windows tracked the overall figure within",
+      "3 dB, so the crossfade itself is clean. Prefer large chunks."
+    ],
+    "chunkSeconds": 0,
+    "crossfadeSeconds": 1.0,
+    "segmentSize": 256,
+    "demucsSegment": 7,
+    "threads": 0,
+    "$threads": "0 selects the physical core count (4 here, not the 8 logical).",
+    "keepChunks": false,
+    "$keepChunks": "Keep per-chunk stems after assembly, for debugging seams.",
+    "duckCenterDuringSpeech": false,
+    "$duckCenterDuringSpeech": [
+      "Opt-in. After rebuilding background = mix - vocals, duck the mid channel",
+      "during ASR speech windows. Off by default: it also removes centre music",
+      "and would duck an entire mono soundtrack. The stem gate always scores",
+      "the un-ducked pair."
+    ]
+  },
+
+  "segments": {
+    "minSegmentSeconds": 1.2,
+    "maxSegmentSeconds": 12.0,
+    "mergeGapSeconds": 0.35
+  },
+
+  "groupDetect": {
+    "$comment": [
+      "minScore 45 was calibrated on the zu3 cult chant only. It is not held-out",
+      "validated; retune after a second independent chant. detect-group --min-score",
+      "overrides this value. Detection never sets kind=group."
+    ],
+    "minScore": 45
+  },
+
+  "oss": {
+    "prefix": "redub",
+    "keepUploads": false,
+    "$keepUploads": "When false, the uploaded audio is deleted after the transcription job finishes."
+  },
+
+  "translate": {
+    "batchSize": 40,
+    "contextSize": 10,
+    "wordsPerSecond": 2.5
+  },
+
+  "synthesize": {
+    "concurrency": 3,
+    "maxRetries": 5,
+    "backoffBaseMs": 1000,
+    "backoffMaxMs": 60000,
+    "languageType": "English"
+  },
+
+  "fit": {
+    "tailToleranceSeconds": 0.3,
+    "compressMaxRatio": 1.25,
+    "reshortenAttempts": 1,
+    "preferRubberband": true
+  },
+
+  "mix": {
+    "targetLufs": -16.0,
+    "renderBlockSeconds": 30,
+    "maxInputsPerGraph": 16,
+    "duckBackground": false,
+    "duckReductionDb": 6.0,
+    "originalAudioLanguage": "yue",
+    "dubAudioLanguage": "eng"
+  },
+
+  "logging": {
+    "verbose": false
+  }
+}

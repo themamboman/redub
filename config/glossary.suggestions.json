@@ -1,0 +1,241 @@
+{
+  "generatedAt": "2026-09-24T02:03:15.328Z",
+  "project": "kungfutest1",
+  "names": [
+    {
+      "source": "包拯",
+      "latin": "Bao Zheng",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        18
+      ]
+    },
+    {
+      "source": "陈玄风",
+      "latin": "Chan Yuen Fung",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        1
+      ]
+    },
+    {
+      "source": "冲霄楼",
+      "latin": "Chongxiao Tower",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        5
+      ]
+    },
+    {
+      "source": "邓车",
+      "latin": "Deng Che",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        2,
+        12
+      ]
+    },
+    {
+      "source": "邓大哥",
+      "latin": "Brother Deng",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        1,
+        5
+      ]
+    },
+    {
+      "source": "邓家堡",
+      "latin": "Deng Fortress",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        12,
+        13
+      ]
+    },
+    {
+      "source": "郭靖",
+      "latin": "Kwok Ching",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        1
+      ]
+    },
+    {
+      "source": "蝴蝶花冲/花蝴蝶",
+      "latin": "Fa Butterfly",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": []
+    },
+    {
+      "source": "花冲",
+      "latin": "Hua Chong",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        2,
+        12
+      ]
+    },
+    {
+      "source": "花贤弟/花兄弟",
+      "latin": "Brother Fa",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": []
+    },
+    {
+      "source": "降龙十八掌",
+      "latin": "Eighteen Dragon Subduing Palms",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        3,
+        6
+      ]
+    },
+    {
+      "source": "九阴真经",
+      "latin": "Nine Yin Manual",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        2,
+        4
+      ]
+    },
+    {
+      "source": "开封府",
+      "latin": "Kaifeng",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        9,
+        18
+      ]
+    },
+    {
+      "source": "六婶",
+      "latin": "Aunt Luk",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        1,
+        6
+      ]
+    },
+    {
+      "source": "六婶儿",
+      "latin": "Aunt Luk",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        0,
+        4
+      ]
+    },
+    {
+      "source": "蒙丹",
+      "latin": "Meng Dan",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        0,
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "source": "师父",
+      "latin": "Master",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": []
+    },
+    {
+      "source": "師父",
+      "latin": "Master",
+      "kind": "character",
+      "inGlossary": true,
+      "seenIn": [
+        2
+      ]
+    },
+    {
+      "source": "桃花岛",
+      "latin": "Peach Blossom Island",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        5
+      ]
+    },
+    {
+      "source": "桃花玉马/桃花御马",
+      "latin": "Peach Blossom Jade Horse",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": []
+    },
+    {
+      "source": "襄阳王",
+      "latin": "Prince Xiangyang",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        1,
+        2,
+        17
+      ]
+    },
+    {
+      "source": "小花",
+      "latin": "Siu Fa",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "source": "严大人",
+      "latin": "Lord Yan",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        2
+      ]
+    },
+    {
+      "source": "张大哥",
+      "latin": "Brother Cheung",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        15,
+        8
+      ]
+    },
+    {
+      "source": "招贤馆",
+      "latin": "Talent Hall",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        16,
+        17
+      ]
+    }
+  ]
+}
