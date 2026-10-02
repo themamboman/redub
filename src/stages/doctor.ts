@@ -19,7 +19,15 @@ import {
   REQUIRED_FILTERS,
   resetToolchainCache,
 } from '../core/binaries.js';
-import { loadConfig, repoRoot, resolvePython, resolveWhisperPython } from '../core/config.js';
+import {
+  loadConfig,
+  repoRoot,
+  resolvePython,
+  resolveWhisperPython,
+  venvDirCandidates,
+  venvPython,
+} from '../core/config.js';
+import { setupVenvCommand } from '../core/python.js';
 import { resolveEndpoints } from '../core/endpoints.js';
 import { log } from '../core/log.js';
 import { describeStorageStatus, openStorage, probeStorage, storageConfigured, storageKind } from '../core/storage.js';
@@ -190,13 +198,14 @@ export async function doctorCommand(): Promise<void> {
   }
 
   // --- venv and separation deps ---
-  const venv = resolve(repoRoot(), config.python.venvDir);
-  const venvExists = existsSync(venv);
+  const venvPy = venvPython(config.python.venvDir);
+  const venv = venvPy ? resolve(venvPy, '..', '..') : venvDirCandidates(config.python.venvDir)[0]!;
+  const venvExists = venvPy !== undefined;
   checks.push({
     name: 'python venv',
     ok: venvExists,
     detail: venvExists ? venv : `not created at ${venv}`,
-    hint: 'python -m venv python/.venv && python/.venv/Scripts/pip install -r python/requirements.txt',
+    hint: `Build it with: ${setupVenvCommand()}`,
   });
 
   if (venvExists) {
@@ -242,7 +251,7 @@ export async function doctorCommand(): Promise<void> {
         : 'no faster-whisper, so nothing pulls in plain onnxruntime',
       hint:
         'Remove it from this venv and use the dedicated one: ' +
-        'pip uninstall -y faster-whisper && .\\python\\setup_venv.ps1 -Whisper',
+        `pip uninstall -y faster-whisper && ${setupVenvCommand('whisper')}`,
     });
   }
 
@@ -383,7 +392,7 @@ async function checkWhisperVenv(
       detail: required
         ? `not created at ${config.python.whisperVenvDir}, but asr.provider is "whisperLocal"`
         : `not created (optional; asr.provider is "${models.asr.provider}")`,
-      hint: 'Build it with: .\\python\\setup_venv.ps1 -Whisper',
+      hint: `Build it with: ${setupVenvCommand('whisper')}`,
     });
     return;
   }
@@ -404,7 +413,7 @@ async function checkWhisperVenv(
       name: 'local ASR venv',
       ok: !required,
       detail: cause.slice(0, 140),
-      hint: 'Rebuild with: .\\python\\setup_venv.ps1 -Whisper -Force',
+      hint: `Rebuild with: ${setupVenvCommand('whisper', true)}`,
     });
   }
 }
@@ -467,7 +476,7 @@ async function checkOnnxRuntime(
       name: 'onnxruntime packages',
       ok: false,
       detail: `could not read pip list: ${(err as Error).message.slice(0, 120)}`,
-      hint: 'Rebuild the venv with python/setup_venv.ps1',
+      hint: `Rebuild the venv with ${setupVenvCommand()}`,
     });
     return;
   }
@@ -483,10 +492,13 @@ async function checkOnnxRuntime(
           ? `${installed.length} conflicting packages: ${installed.join(', ')}`
           : installed[0]!,
     hint: duplicate
-      ? 'These provide the same module and the winner is arbitrary. Run python/setup_venv.ps1, ' +
-        'or: pip uninstall -y onnxruntime onnxruntime-gpu && ' +
-        'pip install --force-reinstall --no-deps onnxruntime-directml==1.24.4'
-      : 'Install with python/setup_venv.ps1',
+      ? `These provide the same module and the winner is arbitrary. Run ${setupVenvCommand()}, ` +
+        (process.platform === 'win32'
+          ? 'or: pip uninstall -y onnxruntime onnxruntime-gpu && ' +
+            'pip install --force-reinstall --no-deps onnxruntime-directml==1.24.4'
+          : 'or: pip uninstall -y onnxruntime-directml onnxruntime-gpu && ' +
+            'pip install --force-reinstall --no-deps onnxruntime==1.24.4')
+      : `Install with ${setupVenvCommand()}`,
   });
 
   // Hardware and provider summary from the same helper the separation stage uses,

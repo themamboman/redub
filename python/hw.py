@@ -74,6 +74,24 @@ def _windows_cpu_flags() -> set[str]:
     return flags
 
 
+def cpu_model() -> str:
+    """
+    Marketing name of the CPU.
+
+    platform.processor() is the model string on Windows but only the
+    architecture ("x86_64") on Linux, so read /proc/cpuinfo there.
+    """
+    if sys.platform != "win32":
+        try:
+            with open("/proc/cpuinfo", encoding="utf8") as fh:
+                for line in fh:
+                    if line.startswith("model name"):
+                        return line.split(":", 1)[1].strip()
+        except Exception:
+            pass
+    return platform.processor() or platform.machine()
+
+
 def physical_cores() -> int:
     """Physical core count, falling back to half the logical count."""
     try:
@@ -266,13 +284,69 @@ def _linux_gpus() -> list[dict]:
                 result.append({
                     "name": name.strip(),
                     "vram_bytes": int(float(mem.strip()) * 1024 * 1024),
-                    "driver": "",
+                    "shared_bytes": 0,
+                    "driver": "nvidia",
                     "vram_trustworthy": True,
+                    "source": "nvidia-smi",
                 })
             return result
     except Exception:
         pass
-    return []
+    return _drm_gpus()
+
+
+def _drm_gpus() -> list[dict]:
+    """
+    AMD and Intel GPUs from the kernel DRM sysfs tree.
+
+    Listed so doctor shows the card, not because anything here can use it: on
+    Linux there is no DirectML, and GCN 1.0 cards such as the R9 270X are not
+    supported by ROCm, so ONNX Runtime and torch stay on CPU. `accel` in
+    summary() is driven by the available execution providers, never by this list.
+    """
+    import glob
+    import re
+
+    result = []
+    for card in sorted(glob.glob("/sys/class/drm/card[0-9]*")):
+        if not re.fullmatch(r"card\d+", os.path.basename(card)):
+            continue  # connectors such as card1-HDMI-A-1
+        dev = os.path.join(card, "device")
+
+        def read(name: str) -> str:
+            try:
+                with open(os.path.join(dev, name), encoding="utf8") as fh:
+                    return fh.read().strip()
+            except OSError:
+                return ""
+
+        vendor = read("vendor").lower()
+        if vendor not in ("0x1002", "0x8086"):
+            continue
+        driver = os.path.basename(os.path.realpath(os.path.join(dev, "driver")))
+        vram_text = read("mem_info_vram_total")  # amdgpu only
+        vram = int(vram_text) if vram_text.isdigit() else 0
+        slot = os.path.basename(os.path.realpath(dev))
+        name = ""
+        try:
+            proc = subprocess.run(["lspci", "-s", slot], capture_output=True,
+                                  text=True, timeout=10)
+            line = proc.stdout.strip()
+            # "03:00.0 VGA compatible controller: Advanced Micro Devices ... [Radeon ...]"
+            name = line.split(": ", 1)[1] if ": " in line else ""
+        except Exception:
+            pass
+        if not name:
+            name = f"{'AMD' if vendor == '0x1002' else 'Intel'} GPU {vendor}:{read('device')}"
+        result.append({
+            "name": name,
+            "vram_bytes": vram,
+            "shared_bytes": 0,
+            "driver": driver,
+            "vram_trustworthy": vram > 0,
+            "source": "drm",
+        })
+    return result
 
 
 def onnx_info() -> dict:
@@ -317,7 +391,7 @@ def summary() -> dict:
     onnx = onnx_info()
     return {
         "platform": sys.platform,
-        "cpu_model": platform.processor() or platform.machine(),
+        "cpu_model": cpu_model(),
         "logical_cores": os.cpu_count(),
         "physical_cores": physical_cores(),
         "avx": "avx" in flags,
@@ -374,7 +448,10 @@ def main() -> int:
     print(f"cores             {info['physical_cores']} physical / {info['logical_cores']} logical")
     print(f"avx / avx2        {info['avx']} / {info['avx2']}")
     if not info["avx2"]:
-        print("                  no AVX2: CPU separation will be slow, prefer GPU")
+        if info["accel"] == "cpu":
+            print("                  no AVX2 and no GPU execution provider: CPU separation will be slow")
+        else:
+            print("                  no AVX2: CPU separation will be slow, prefer GPU")
     t = info["torch"]
     print(f"torch             {t['version'] or 'not installed'} "
           f"(cpu path {t['cpu_capability'] or 'n/a'}, cuda {t['cuda']})")
@@ -385,7 +462,10 @@ def main() -> int:
         vram = gpu["vram_bytes"] / (1024 ** 3)
         note = "" if gpu["vram_trustworthy"] else "  (driver-reported value looks unreliable)"
         print(f"gpu               {gpu['name']}  {vram:.1f} GB VRAM{note}")
-        print(f"                  chunk size {vram_chunk_seconds(gpu['vram_bytes'])} s")
+        if info["accel"] == "cpu":
+            print("                  no execution provider can use it here; running on CPU")
+        else:
+            print(f"                  chunk size {vram_chunk_seconds(gpu['vram_bytes'])} s")
     print(f"acceleration      {info['accel']}")
     return 0
 

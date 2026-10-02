@@ -29,6 +29,18 @@ export function pythonScript(name: string): string {
   return join(repoRoot(), 'python', name);
 }
 
+/** The setup command for this platform: setup_venv.ps1 on Windows, setup_venv.sh elsewhere. */
+export function setupVenvCommand(env?: 'whisper' | 'embed', force = false): string {
+  if (process.platform === 'win32') {
+    const flags = [env === 'whisper' ? '-Whisper' : env === 'embed' ? '-Embed' : '', force ? '-Force' : '']
+      .filter(Boolean)
+      .join(' ');
+    return `.\\python\\setup_venv.ps1${flags ? ` ${flags}` : ''}`;
+  }
+  const flags = [env ? `--${env}` : '', force ? '--force' : ''].filter(Boolean).join(' ');
+  return `python/setup_venv.sh${flags ? ` ${flags}` : ''}`;
+}
+
 /**
  * Run a script from python/ and stream its structured events.
  * Non-event stdout lines and all stderr are logged at debug level.
