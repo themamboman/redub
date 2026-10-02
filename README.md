@@ -173,8 +173,13 @@ in `state.json` and extract maps `0:<index>`.
 `detect-language` runs a 60s ASR sample with no language hint and stores
 Mandarin vs Cantonese on the project. `estimate` prints expected segment count,
 TTS characters, API cost and wall-clock from the zu/zu2/zu3 measured rates.
-`run --unattended` skips review stops, maps diarized speakers to male/female
-presets by pitch (no cloning), and writes `<name>.redub-rough.mkv`. Failed TTS
+`run --unattended` skips review stops, labels each line male/female with a
+local speech gender classifier (JaesungHuh/voice-gender-classifier in
+`python/.venv-embed`), splits any voice group whose lines are more than 15%
+the other gender into `<speaker>_m` / `<speaker>_f`, gives each a distinct
+preset (no cloning), and writes `<name>.redub-rough.mkv`. Voice groups are the
+pyannote labels when `redub resegment` has written `asr/pyannote.json`,
+otherwise the ASR diarization. Per-line results are in `asr/voice-gender.json`. Failed TTS
 or translate lines are skipped into `failures.json`; `retry-failed` reruns them.
 Each invocation writes `projects/<name>/logs/*.jsonl`; `status` summarises the
 latest.

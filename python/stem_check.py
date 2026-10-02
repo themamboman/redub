@@ -29,6 +29,13 @@ MAX_BG_VS_MIX_SNR_DB = 6.0
 # gone, score/SFX kept: the two windows should match within this band.
 MAX_BG_SPEECH_VS_ADJACENT_DB = 3.0
 ADJACENT_SECONDS = 1.0
+# Primary swap signal: a real dialogue stem is louder in speech windows than
+# outside them, and rises more than the background does. Whole-file correlation
+# is useless on long films, where most of the runtime is non-speech and the
+# background naturally tracks the mix there.
+MIN_DIALOGUE_RISE_DB = 3.0
+# Fallback swap signal, scored inside speech windows only.
+SWAP_CORR_MARGIN = 0.15
 
 
 def rms(block: np.ndarray) -> float:
@@ -311,7 +318,21 @@ def analyze(
     else:
         preserve_ok = abs(mfx_speech_vs_adjacent) <= MAX_BG_SPEECH_VS_ADJACENT_DB
     speech_ok = preserve_ok
-    swapped = (not bg_is_mix) and corr(dia, mix) < corr(bg, mix) - 0.15 and speech.any() and rms(bg[speech]) > rms(dia[speech])
+
+    dialogue_rise_db = db(speech_stats["dialogue_rms"], rest_stats["dialogue_rms"])
+    background_rise_db = db(speech_stats["background_rms"], rest_stats["background_rms"])
+    speech_dia_corr = corr(dia[speech], mix[speech]) if speech.any() else 0.0
+    speech_bg_corr = corr(bg[speech], mix[speech]) if speech.any() else 0.0
+    dialogue_tracks_speech = (
+        dialogue_rise_db >= MIN_DIALOGUE_RISE_DB and dialogue_rise_db > background_rise_db
+    )
+    if bg_is_mix or not speech.any() or not rest.any() or dialogue_tracks_speech:
+        swapped = False
+    else:
+        swapped = (
+            speech_dia_corr < speech_bg_corr - SWAP_CORR_MARGIN
+            and background_rise_db > dialogue_rise_db
+        )
 
     return {
         "frames": n,
@@ -324,6 +345,11 @@ def analyze(
         "dialogue_vs_mix_snr_db": dia_vs_mix,
         "dialogue_corr": corr(dia, mix),
         "background_corr": corr(bg, mix),
+        "speech_dialogue_corr": speech_dia_corr,
+        "speech_background_corr": speech_bg_corr,
+        "dialogue_rise_db": dialogue_rise_db,
+        "background_rise_db": background_rise_db,
+        "dialogue_tracks_speech": bool(dialogue_tracks_speech),
         "speech": speech_stats,
         "non_speech": rest_stats,
         "speech_atten_db": speech_atten,
@@ -356,8 +382,13 @@ def format_report(stats: dict) -> str:
         f"background vs mix   {stats['background_vs_mix_snr_db']:.1f} dB SNR  "
         f"(high means the background IS the mix; fail >= {MAX_BG_VS_MIX_SNR_DB})",
         f"dialogue vs mix     {stats['dialogue_vs_mix_snr_db']:.1f} dB SNR",
-        f"corr(dialogue, mix) {stats['dialogue_corr']:+.3f}",
-        f"corr(background, mix) {stats['background_corr']:+.3f}",
+        f"corr(dialogue, mix) {stats['dialogue_corr']:+.3f}  (whole file; informational)",
+        f"corr(background, mix) {stats['background_corr']:+.3f}  (whole file; informational)",
+        f"speech corr         dialogue {stats['speech_dialogue_corr']:+.3f}  "
+        f"background {stats['speech_background_corr']:+.3f}  (swap fallback)",
+        f"dialogue rise       {stats['dialogue_rise_db']:+.1f} dB speech vs non-speech  "
+        f"(background {stats['background_rise_db']:+.1f} dB; "
+        f"not swapped if >= {MIN_DIALOGUE_RISE_DB:.0f} dB and above background)",
         f"likely swapped      {stats['likely_swapped']}",
     ]
     for key in ("speech", "non_speech"):

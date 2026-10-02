@@ -809,6 +809,8 @@ def gate_stems(mix_path: Path, dia_path: Path, bg_path: Path) -> None:
         background_vs_mix_snr_db=round(float(stats["background_vs_mix_snr_db"]), 2),
         background_equals_mix=stats["background_equals_mix"],
         likely_swapped=stats["likely_swapped"],
+        dialogue_rise_db=round(float(stats["dialogue_rise_db"]), 2),
+        background_rise_db=round(float(stats["background_rise_db"]), 2),
         used_asr_segments=segments is not None,
         report=report,
     )

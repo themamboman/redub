@@ -5,9 +5,7 @@
 
 import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { duration, meanVolumeDb, readPcmF32Stereo } from '../core/ffmpeg.js';
-import { analyzeChoralPcm } from '../core/choral-audio.js';
+import { meanVolumeDb } from '../core/ffmpeg.js';
 import { log, RedubError } from '../core/log.js';
 import { Project } from '../core/project.js';
 import {
@@ -21,6 +19,7 @@ import {
 } from '../core/voice-plan.js';
 import { isCloneInstructVoiceId } from '../core/voice-clone.js';
 import { loadConfig } from '../core/config.js';
+import { planVoicesUnattended } from './plan-voices-unattended.js';
 import { SegmentsFileSchema, TranslatedFileSchema, type TranslatedSegment } from '../schema/segments.js';
 import {
   SpeakersFileSchema,
@@ -28,7 +27,10 @@ import {
   type VoiceAssignment,
 } from './voices.js';
 
-export async function planVoicesCommand(name: string, opts: { force?: boolean; unattended?: boolean } = {}): Promise<void> {
+export async function planVoicesCommand(
+  name: string,
+  opts: { force?: boolean; unattended?: boolean; groups?: 'auto' | 'asr'; proposal?: string } = {},
+): Promise<void> {
   const project = new Project(name);
   await project.readState();
   if (!existsSync(project.segmentsPath)) {
@@ -53,11 +55,21 @@ export async function planVoicesCommand(name: string, opts: { force?: boolean; u
     nonverbal: s.kind === 'nonverbal' || s.kind === 'group',
   }));
 
+  if (opts.unattended) {
+    const { config } = await loadConfig();
+    await planVoicesUnattended(project, segments, config, {
+      force: opts.force,
+      groups: opts.groups,
+      proposal: opts.proposal,
+    });
+    return;
+  }
+
   const speakers = [...new Set(segments.map((s) => s.speaker))];
   const existing = existsSync(project.speakersPath)
     ? SpeakersFileSchema.parse(JSON.parse(await readFile(project.speakersPath, 'utf8')))
     : undefined;
-  if (existing && !opts.force && !opts.unattended) {
+  if (existing && !opts.force) {
     const proposed = existing.assignments.some((a) => a.mode === 'clone-instruct' && a.usableSeconds !== undefined);
     if (proposed && existing.assignments.length > 0) {
       log.info('plan-voices already written, skipping', {
@@ -104,9 +116,9 @@ export async function planVoicesCommand(name: string, opts: { force?: boolean; u
     const autoIds = selectCloneSampleIds(usable, energyDb);
     const manual = prevA?.cloneSampleManual === true;
     const cloneSampleIds = manual && prevA?.cloneSampleIds?.length ? prevA.cloneSampleIds : autoIds;
-    const clone = opts.unattended ? false : shouldClone(usableSec);
+    const clone = shouldClone(usableSec);
 
-    if (!opts.unattended && prevA && isCloneInstructVoiceId(prevA.voice)) {
+    if (prevA && isCloneInstructVoiceId(prevA.voice)) {
       assignments.push({
         ...prevA,
         mode: 'clone-instruct',
@@ -140,18 +152,16 @@ export async function planVoicesCommand(name: string, opts: { force?: boolean; u
     }
 
     const voice =
-      prevA?.mode === 'preset' && prevA.voice && prevA.voice !== 'pending' && !opts.unattended
+      prevA?.mode === 'preset' && prevA.voice && prevA.voice !== 'pending'
         ? prevA.voice
-        : await pickUnattendedOrNamedPreset(project, speaker, usedPresets, opts.unattended === true, config.ffmpeg);
+        : pickPreset(speaker, usedPresets);
     usedPresets.add(voice);
     assignments.push({
       speaker,
       mode: 'preset',
       voice,
       description: prevA?.description ?? '',
-      notes: opts.unattended
-        ? `unattended pitch preset (${voice}); no cloning`
-        : noteFor(false, usableSec, [], false),
+      notes: noteFor(false, usableSec, [], false),
       speechSeconds: speech,
       usableSeconds: usableSec,
       speakingRate: prevA?.speakingRate,
@@ -173,39 +183,6 @@ export async function planVoicesCommand(name: string, opts: { force?: boolean; u
   });
   log.info('voice plan written', { path: project.speakersPath });
   printPlan(project, file);
-}
-
-const FEMALE_F0_HZ = 165;
-
-async function pickUnattendedOrNamedPreset(
-  project: Project,
-  speaker: string,
-  used: Set<string>,
-  unattended: boolean,
-  cfg: { ffmpegPath: string | null; ffprobePath: string | null },
-): Promise<string> {
-  if (!unattended) return pickPreset(speaker, used);
-  const samplePath = join(project.speakerSamplesDir, `${speaker}.wav`);
-  let persona = speaker;
-  if (existsSync(samplePath)) {
-    try {
-      const pcm = await readPcmF32Stereo(samplePath, {
-        start: 0,
-        duration: Math.min(12, await duration(samplePath, cfg)),
-        cfg,
-      });
-      const feat = analyzeChoralPcm(pcm.samples, pcm.channels ?? 2, pcm.sampleRate);
-      if (feat.meanF0Hz >= FEMALE_F0_HZ) persona = 'woman';
-      else if (feat.meanF0Hz > 0) persona = 'man';
-      log.info('unattended pitch', { speaker, meanF0Hz: feat.meanF0Hz, persona });
-    } catch (err) {
-      log.warn('pitch measure failed; using name heuristic', {
-        speaker,
-        error: (err as Error).message,
-      });
-    }
-  }
-  return pickPreset(persona, used);
 }
 
 function noteFor(clone: boolean, usableSec: number, ids: number[], enrolled: boolean): string {
