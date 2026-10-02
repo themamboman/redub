@@ -89,7 +89,7 @@ export function estimateFromDuration(durationSeconds: number): ProjectEstimate {
       stage: 'plan-voices',
       wallClockSeconds: 20,
       apiUsd: 0,
-      notes: 'local ranking; unattended uses pitch presets (no clone)',
+      notes: 'local ranking; unattended uses gender-classified presets (no clone)',
     },
     {
       stage: 'translate',

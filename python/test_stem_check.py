@@ -21,6 +21,7 @@ from stem_check import (  # noqa: E402
     MAX_BG_SPEECH_VS_ADJACENT_DB,
     MAX_BG_VS_MIX_SNR_DB,
     analyze,
+    corr,
     duck_center_during_speech,
     instrumental_from_mix,
     mdx_normalize_scale,
@@ -147,6 +148,52 @@ def test_dialogue_heavy_preserve_not_12db() -> None:
     )
 
 
+def test_swapped_pair_is_flagged() -> None:
+    print("\nswap detection")
+    rng = np.random.default_rng(4)
+    sr = 8000
+    n = sr * 4
+    vocals = np.zeros((n, 2), dtype=np.float32)
+    vocals[sr : 2 * sr] = 0.08 * rng.standard_normal((sr, 2)).astype(np.float32)
+    music = 0.04 * rng.standard_normal((n, 2)).astype(np.float32)
+    mix = vocals + music
+    segments = [{"start": 1.0, "end": 2.0}]
+    stats = analyze(mix, music, vocals, sr, segments)
+    check("swapped background is not mix-like", not stats["background_equals_mix"],
+          f"{stats['background_vs_mix_snr_db']:.1f} dB")
+    check("swapped pair flagged", stats["likely_swapped"],
+          f"rise dia {stats['dialogue_rise_db']:+.1f} bg {stats['background_rise_db']:+.1f}")
+    check("swapped pair fails", not stats["ok"])
+    good = analyze(mix, vocals, music, sr, segments)
+    check("unswapped pair not flagged", not good["likely_swapped"])
+
+
+def test_long_film_not_swapped_by_whole_file_corr() -> None:
+    print("\nlong film: mostly non-speech, background tracks the mix there")
+    rng = np.random.default_rng(5)
+    sr = 8000
+    seconds = 40
+    n = sr * seconds
+    # 1 s of speech every 4 s (25% of runtime), dialogue stem carries some
+    # bleed outside speech, background is a steady bed.
+    segments = [{"start": float(t), "end": float(t + 1)} for t in range(0, seconds, 4)]
+    is_speech = np.zeros(n, dtype=bool)
+    for seg in segments:
+        is_speech[int(seg["start"] * sr) : int(seg["end"] * sr)] = True
+    level = np.where(is_speech, 0.055, 0.03).astype(np.float32)[:, None]
+    dia = level * rng.standard_normal((n, 2)).astype(np.float32)
+    bg = 0.06 * rng.standard_normal((n, 2)).astype(np.float32)
+    mix = dia + bg
+    whole_gap = corr(bg, mix) - corr(dia, mix)
+    check("whole-file corr would have flagged a swap", whole_gap > 0.15, f"gap {whole_gap:+.3f}")
+    stats = analyze(mix, dia, bg, sr, segments)
+    check("dialogue rises in speech", stats["dialogue_tracks_speech"],
+          f"{stats['dialogue_rise_db']:+.1f} dB vs bg {stats['background_rise_db']:+.1f} dB")
+    check("not flagged as swapped", not stats["likely_swapped"])
+    check("pair passes", stats["ok"],
+          f"mixlike={stats['background_equals_mix']} speech_ok={stats['speech_ok']}")
+
+
 def test_center_duck_folds_into_dialogue() -> None:
     print("\nASR centre duck")
     rng = np.random.default_rng(2)
@@ -202,6 +249,8 @@ def main() -> int:
     test_normalize_scale_loud_mix()
     test_gate_catches_mix_like_background()
     test_dialogue_heavy_preserve_not_12db()
+    test_swapped_pair_is_flagged()
+    test_long_film_not_swapped_by_whole_file_corr()
     test_center_duck_folds_into_dialogue()
     test_classify_does_not_treat_no_vocals_as_vocals()
     print()

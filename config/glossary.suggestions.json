@@ -1,7 +1,57 @@
 {
-  "generatedAt": "2026-09-24T02:03:15.328Z",
-  "project": "kungfutest1",
+  "generatedAt": "2026-10-01T13:22:05.543Z",
+  "project": "zufilm",
   "names": [
+    {
+      "source": "八师哥",
+      "latin": "Eighth Brother",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        241
+      ]
+    },
+    {
+      "source": "巴蜀",
+      "latin": "Ba-Shu",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "source": "包教头",
+      "latin": "Instructor Pau",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        229,
+        518
+      ]
+    },
+    {
+      "source": "包山雄",
+      "latin": "Bao Shanxiong",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        28,
+        530,
+        652
+      ]
+    },
+    {
+      "source": "包师哥",
+      "latin": "Brother Pau",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        251
+      ]
+    },
     {
       "source": "包拯",
       "latin": "Bao Zheng",
@@ -9,6 +59,59 @@
       "inGlossary": false,
       "seenIn": [
         18
+      ]
+    },
+    {
+      "source": "宝师哥",
+      "latin": "Brother Bo",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        215
+      ]
+    },
+    {
+      "source": "宝时哥",
+      "latin": "Po Si Gor",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        116
+      ]
+    },
+    {
+      "source": "寶珠",
+      "latin": "Bo Chu",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": []
+    },
+    {
+      "source": "北少林",
+      "latin": "Northern Shaolin",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        7,
+        24,
+        28,
+        46,
+        51,
+        75,
+        85,
+        430,
+        434,
+        609,
+        612
+      ]
+    },
+    {
+      "source": "陈姑娘",
+      "latin": "Miss Chan",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        419
       ]
     },
     {
@@ -27,6 +130,35 @@
       "inGlossary": false,
       "seenIn": [
         5
+      ]
+    },
+    {
+      "source": "出仔",
+      "latin": "Chut Jai",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        505,
+        506,
+        523
+      ]
+    },
+    {
+      "source": "穿花蝴蝶棍法",
+      "latin": "Butterfly staff technique",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        436
+      ]
+    },
+    {
+      "source": "翠英",
+      "latin": "Tsui Ying",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        516
       ]
     },
     {
@@ -60,12 +192,181 @@
       ]
     },
     {
+      "source": "狄明奇",
+      "latin": "Tik Ming Kei",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        15
+      ]
+    },
+    {
+      "source": "狄明琪",
+      "latin": "Di Mingqi",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        7,
+        12
+      ]
+    },
+    {
+      "source": "諦如",
+      "latin": "Dai Yu",
+      "kind": "character",
+      "inGlossary": true,
+      "seenIn": [
+        355
+      ]
+    },
+    {
+      "source": "叠骨功",
+      "latin": "Bone Stacking",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        376,
+        378
+      ]
+    },
+    {
+      "source": "丁某",
+      "latin": "Ting Yan",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        333
+      ]
+    },
+    {
+      "source": "丁引",
+      "latin": "Ting Yan",
+      "kind": "character",
+      "inGlossary": true,
+      "seenIn": [
+        104,
+        105,
+        106,
+        100,
+        261,
+        391,
+        417,
+        577,
+        597,
+        614
+      ]
+    },
+    {
+      "source": "东界",
+      "latin": "Dongjie",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        38
+      ]
+    },
+    {
+      "source": "峨眉山",
+      "latin": "Mount Omei",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        562
+      ]
+    },
+    {
+      "source": "二师弟",
+      "latin": "Second Brother",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        280
+      ]
+    },
+    {
+      "source": "飞来峰",
+      "latin": "Feilai Peak",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        8
+      ]
+    },
+    {
+      "source": "风儿",
+      "latin": "Fung",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        280,
+        284
+      ]
+    },
+    {
+      "source": "枫儿",
+      "latin": "Fung",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        325,
+        569
+      ]
+    },
+    {
+      "source": "甘小姐",
+      "latin": "Miss Kam",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        630
+      ]
+    },
+    {
       "source": "郭靖",
       "latin": "Kwok Ching",
       "kind": "character",
       "inGlossary": false,
       "seenIn": [
         1
+      ]
+    },
+    {
+      "source": "浩天镜",
+      "latin": "Heaven Mirror",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        199,
+        201
+      ]
+    },
+    {
+      "source": "何师哥",
+      "latin": "Brother Ho",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        612
+      ]
+    },
+    {
+      "source": "何师兄",
+      "latin": "Brother Ho",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        448
+      ]
+    },
+    {
+      "source": "何应武",
+      "latin": "Ho Ying Mo",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        210,
+        434,
+        635
       ]
     },
     {
@@ -86,11 +387,74 @@
       ]
     },
     {
+      "source": "花副将",
+      "latin": "Deputy Commander Fa",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        82,
+        101,
+        410,
+        521
+      ]
+    },
+    {
+      "source": "花顺",
+      "latin": "Fa Shun",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        0,
+        545,
+        548,
+        550,
+        551,
+        556
+      ]
+    },
+    {
       "source": "花贤弟/花兄弟",
       "latin": "Brother Fa",
       "kind": "character",
       "inGlossary": false,
       "seenIn": []
+    },
+    {
+      "source": "华师哥",
+      "latin": "Brother Wah",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        393
+      ]
+    },
+    {
+      "source": "黄副将",
+      "latin": "Deputy Commander Wong",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        75
+      ]
+    },
+    {
+      "source": "将军",
+      "latin": "General",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        522,
+        524
+      ]
+    },
+    {
+      "source": "将军府",
+      "latin": "General's manor",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        429
+      ]
     },
     {
       "source": "降龙十八掌",
@@ -100,6 +464,24 @@
       "seenIn": [
         3,
         6
+      ]
+    },
+    {
+      "source": "金刚掌",
+      "latin": "Vajra Palm",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        378
+      ]
+    },
+    {
+      "source": "金之俊",
+      "latin": "Jin Zhijun",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        35
       ]
     },
     {
@@ -123,6 +505,99 @@
       ]
     },
     {
+      "source": "昆仑",
+      "latin": "Kunlun",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        210,
+        211
+      ]
+    },
+    {
+      "source": "崑崙派",
+      "latin": "Kunlun",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": []
+    },
+    {
+      "source": "崑崙山",
+      "latin": "Kunlun Mountain",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": []
+    },
+    {
+      "source": "赖风",
+      "latin": "Lai Fung",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        635
+      ]
+    },
+    {
+      "source": "李师哥",
+      "latin": "Brother Lee",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        174
+      ]
+    },
+    {
+      "source": "李亦奇",
+      "latin": "Lee Yik-kei",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        204,
+        439
+      ]
+    },
+    {
+      "source": "李亦琪",
+      "latin": "Lee Yik Kei",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        533,
+        535
+      ]
+    },
+    {
+      "source": "梁",
+      "latin": "Leung",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        209
+      ]
+    },
+    {
+      "source": "梁伯仇",
+      "latin": "Leung Bok Chau",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        356
+      ]
+    },
+    {
+      "source": "梁老前辈",
+      "latin": "Senior Leung",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        286,
+        288,
+        289,
+        292,
+        295
+      ]
+    },
+    {
       "source": "六婶",
       "latin": "Aunt Luk",
       "kind": "character",
@@ -143,6 +618,113 @@
       ]
     },
     {
+      "source": "吕洞宾",
+      "latin": "Lui Tung Ban",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        167
+      ]
+    },
+    {
+      "source": "吕强",
+      "latin": "Lui Keung",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        104,
+        105,
+        106
+      ]
+    },
+    {
+      "source": "吕师哥",
+      "latin": "Brother Lui",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        191
+      ]
+    },
+    {
+      "source": "麦风",
+      "latin": "Mak Fung",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        641
+      ]
+    },
+    {
+      "source": "麦老前辈",
+      "latin": "Elder Mak",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        141,
+        143
+      ]
+    },
+    {
+      "source": "麦其",
+      "latin": "Mak Kei",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        83
+      ]
+    },
+    {
+      "source": "麦奇",
+      "latin": "Mai Kei",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        385,
+        404,
+        596
+      ]
+    },
+    {
+      "source": "麦琪",
+      "latin": "Mai Kei",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        591,
+        266,
+        293
+      ]
+    },
+    {
+      "source": "麦师傅",
+      "latin": "Master Mak",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        433,
+        566
+      ]
+    },
+    {
+      "source": "麦师兄",
+      "latin": "Brother Mak",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        172
+      ]
+    },
+    {
+      "source": "满清",
+      "latin": "Qing",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        686
+      ]
+    },
+    {
       "source": "蒙丹",
       "latin": "Meng Dan",
       "kind": "term",
@@ -155,11 +737,262 @@
       ]
     },
     {
+      "source": "魔界",
+      "latin": "demon realm",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        528
+      ]
+    },
+    {
+      "source": "南安",
+      "latin": "Nan'an",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        38
+      ]
+    },
+    {
+      "source": "南山巧子",
+      "latin": "Namsan Chiu Zi",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        333
+      ]
+    },
+    {
+      "source": "南少林",
+      "latin": "Southern Shaolin",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        9,
+        44,
+        77,
+        79,
+        93,
+        533,
+        534,
+        635,
+        684
+      ]
+    },
+    {
+      "source": "盘古",
+      "latin": "Pangu",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        473
+      ]
+    },
+    {
+      "source": "品子装",
+      "latin": "Pinzi poles",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        382
+      ]
+    },
+    {
+      "source": "莆田",
+      "latin": "Putian",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        11,
+        37,
+        80,
+        94
+      ]
+    },
+    {
+      "source": "青藏",
+      "latin": "Qinghai and Tibet",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        105
+      ]
+    },
+    {
+      "source": "青剑",
+      "latin": "Green Sword",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        556
+      ]
+    },
+    {
+      "source": "青劍",
+      "latin": "Ching Gim",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": []
+    },
+    {
+      "source": "清朝",
+      "latin": "Qing",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        588,
+        589
+      ]
+    },
+    {
+      "source": "秋远",
+      "latin": "Chau Yuen",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        513
+      ]
+    },
+    {
+      "source": "雀仔",
+      "latin": "Cheuk Jai",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        524,
+        525,
+        528,
+        529,
+        530,
+        535
+      ]
+    },
+    {
+      "source": "三将间",
+      "latin": "Three Generals Gorge",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        8,
+        10
+      ]
+    },
+    {
+      "source": "三里铺",
+      "latin": "Sanli",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        38
+      ]
+    },
+    {
+      "source": "臊子棍",
+      "latin": "Saozi staff",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        436,
+        437
+      ]
+    },
+    {
+      "source": "少林",
+      "latin": "Shaolin",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        123,
+        127,
+        130,
+        157,
+        159,
+        175,
+        182,
+        186,
+        196,
+        200,
+        203,
+        208,
+        384,
+        391,
+        588,
+        589,
+        600,
+        601,
+        603,
+        652,
+        684,
+        687
+      ]
+    },
+    {
+      "source": "少林南支",
+      "latin": "Southern Shaolin",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        433
+      ]
+    },
+    {
+      "source": "少林寺",
+      "latin": "Shaolin Temple",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        34,
+        3,
+        11,
+        13,
+        26,
+        37,
+        94,
+        120
+      ]
+    },
+    {
+      "source": "师弟",
+      "latin": "Junior brother",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        613,
+        648
+      ]
+    },
+    {
       "source": "师父",
       "latin": "Master",
       "kind": "term",
       "inGlossary": false,
-      "seenIn": []
+      "seenIn": [
+        322
+      ]
+    },
+    {
+      "source": "师傅",
+      "latin": "Master",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        590,
+        453,
+        212,
+        216,
+        222,
+        233,
+        237,
+        421,
+        422,
+        423,
+        443,
+        444,
+        447,
+        558,
+        563
+      ]
     },
     {
       "source": "師父",
@@ -167,7 +1000,76 @@
       "kind": "character",
       "inGlossary": true,
       "seenIn": [
-        2
+        2,
+        618,
+        621
+      ]
+    },
+    {
+      "source": "師傅",
+      "latin": "Master",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": []
+    },
+    {
+      "source": "舒爷爷",
+      "latin": "Grandpa Suk",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        363
+      ]
+    },
+    {
+      "source": "蜀山",
+      "latin": "Zu Mountain",
+      "kind": "place",
+      "inGlossary": true,
+      "seenIn": [
+        0,
+        4
+      ]
+    },
+    {
+      "source": "四川",
+      "latin": "Sichuan",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        0
+      ]
+    },
+    {
+      "source": "嵩山",
+      "latin": "Songshan",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        3,
+        22,
+        26,
+        31,
+        652
+      ]
+    },
+    {
+      "source": "嵩山少林",
+      "latin": "Songshan Shaolin",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        45,
+        71
+      ]
+    },
+    {
+      "source": "螳螂",
+      "latin": "Mantis",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        377
       ]
     },
     {
@@ -185,6 +1087,79 @@
       "kind": "term",
       "inGlossary": false,
       "seenIn": []
+    },
+    {
+      "source": "天刀峰",
+      "latin": "Heaven Blade Peak",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        205
+      ]
+    },
+    {
+      "source": "天道",
+      "latin": "Tin Dou",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        459,
+        468,
+        479
+      ]
+    },
+    {
+      "source": "天都峰",
+      "latin": "Heaven's Peak",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        439
+      ]
+    },
+    {
+      "source": "王朗",
+      "latin": "Wong Long",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        345
+      ]
+    },
+    {
+      "source": "五梅大师",
+      "latin": "Ng Mui",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        355
+      ]
+    },
+    {
+      "source": "仙宝",
+      "latin": "Xian Bao",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": [
+        431
+      ]
+    },
+    {
+      "source": "仙寶",
+      "latin": "Xian Bao",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": []
+    },
+    {
+      "source": "相剑",
+      "latin": "Twin Swords",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        537,
+        539
+      ]
     },
     {
       "source": "襄阳王",
@@ -209,12 +1184,366 @@
       ]
     },
     {
+      "source": "晓君",
+      "latin": "Siu Kwan",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        231
+      ]
+    },
+    {
+      "source": "晓玲",
+      "latin": "Siu Ling",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        250,
+        252
+      ]
+    },
+    {
+      "source": "晓如",
+      "latin": "Hsiao Yu",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        420,
+        422,
+        517,
+        545,
+        553,
+        562
+      ]
+    },
+    {
+      "source": "曉如",
+      "latin": "Hsiao Yu",
+      "kind": "character",
+      "inGlossary": true,
+      "seenIn": [
+        104
+      ]
+    },
+    {
+      "source": "星相劍",
+      "latin": "Star Sword",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": []
+    },
+    {
+      "source": "秀才园丁",
+      "latin": "Scholar Gardener",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        209
+      ]
+    },
+    {
+      "source": "秀艳",
+      "latin": "Sau Yim",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        139,
+        502,
+        503,
+        519,
+        522,
+        525,
+        546,
+        561
+      ]
+    },
+    {
+      "source": "秀燕",
+      "latin": "Sau Yin",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        626
+      ]
+    },
+    {
+      "source": "徐",
+      "latin": "Xu",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        656
+      ]
+    },
+    {
+      "source": "徐方",
+      "latin": "Xu Fang",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        609
+      ]
+    },
+    {
+      "source": "徐芳",
+      "latin": "Xu Fang",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        28,
+        434,
+        526,
+        530,
+        539,
+        600
+      ]
+    },
+    {
+      "source": "徐教头",
+      "latin": "Instructor Tsui",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        520
+      ]
+    },
+    {
+      "source": "徐师弟",
+      "latin": "Brother Xu",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        52,
+        648
+      ]
+    },
+    {
+      "source": "徐师哥",
+      "latin": "Brother Tsui",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        215,
+        418,
+        421,
+        423,
+        495,
+        510
+      ]
+    },
+    {
+      "source": "徐师兄",
+      "latin": "Brother Xu",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        644,
+        647
+      ]
+    },
+    {
+      "source": "徐世哥",
+      "latin": "Brother Tsui",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        494
+      ]
+    },
+    {
+      "source": "许教头",
+      "latin": "Instructor Heui",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        521,
+        522
+      ]
+    },
+    {
+      "source": "许师哥",
+      "latin": "Brother Hui",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        390
+      ]
+    },
+    {
+      "source": "血魔",
+      "latin": "Blood Demon",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        103,
+        191,
+        192,
+        193
+      ]
+    },
+    {
       "source": "严大人",
       "latin": "Lord Yan",
       "kind": "character",
       "inGlossary": false,
       "seenIn": [
         2
+      ]
+    },
+    {
+      "source": "严氏",
+      "latin": "Yim Wing Chun",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        356
+      ]
+    },
+    {
+      "source": "燕小伯",
+      "latin": "Yan Siu Bak",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        80
+      ]
+    },
+    {
+      "source": "杨教头",
+      "latin": "Instructor Yeung",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        229,
+        515,
+        518
+      ]
+    },
+    {
+      "source": "杨师弟",
+      "latin": "Brother Yeung",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        441,
+        443
+      ]
+    },
+    {
+      "source": "杨仲飞",
+      "latin": "Yang Zhongfei",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        28,
+        63,
+        179,
+        530
+      ]
+    },
+    {
+      "source": "瑤池",
+      "latin": "Yiu Chi",
+      "kind": "place",
+      "inGlossary": false,
+      "seenIn": []
+    },
+    {
+      "source": "一丈",
+      "latin": "Yat Jeung",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        508
+      ]
+    },
+    {
+      "source": "一真",
+      "latin": "Yat Jan",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        509
+      ]
+    },
+    {
+      "source": "義父",
+      "latin": "godfather",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        631
+      ]
+    },
+    {
+      "source": "英武",
+      "latin": "Ying Mo",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        278,
+        328
+      ]
+    },
+    {
+      "source": "咏春",
+      "latin": "Wing Chun",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        208,
+        293,
+        295,
+        297
+      ]
+    },
+    {
+      "source": "鱼尾棍",
+      "latin": "Fish Tail staff",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        436,
+        437
+      ]
+    },
+    {
+      "source": "玉清",
+      "latin": "Yuk Ching",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        190
+      ]
+    },
+    {
+      "source": "袁定",
+      "latin": "Yuan Ding",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        285
+      ]
+    },
+    {
+      "source": "远儿",
+      "latin": "Yuen",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        104,
+        106,
+        579
+      ]
+    },
+    {
+      "source": "赞成",
+      "latin": "Zan Shing",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        329,
+        331
       ]
     },
     {
@@ -228,6 +1557,33 @@
       ]
     },
     {
+      "source": "长眉",
+      "latin": "Longbrow",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        182
+      ]
+    },
+    {
+      "source": "长眉老祖先",
+      "latin": "Elder Cheung Mei",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        544
+      ]
+    },
+    {
+      "source": "长薇",
+      "latin": "Chang Wei",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        439
+      ]
+    },
+    {
       "source": "招贤馆",
       "latin": "Talent Hall",
       "kind": "place",
@@ -235,6 +1591,92 @@
       "seenIn": [
         16,
         17
+      ]
+    },
+    {
+      "source": "朱家",
+      "latin": "Chu family",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        565
+      ]
+    },
+    {
+      "source": "朱明",
+      "latin": "Zhu Ming",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        654
+      ]
+    },
+    {
+      "source": "朱史",
+      "latin": "Zhu Shi",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": []
+    },
+    {
+      "source": "朱赞成",
+      "latin": "Chu Chan Sing",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        210,
+        285,
+        635
+      ]
+    },
+    {
+      "source": "子劍",
+      "latin": "Tsz Gim",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": []
+    },
+    {
+      "source": "子清",
+      "latin": "Zi Qing",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        439
+      ]
+    },
+    {
+      "source": "紫剑",
+      "latin": "Purple Sword",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        556
+      ]
+    },
+    {
+      "source": "紫青双剑",
+      "latin": "Purple and Green Swords",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": [
+        444
+      ]
+    },
+    {
+      "source": "紫星相劍",
+      "latin": "Purple Star Swords",
+      "kind": "term",
+      "inGlossary": false,
+      "seenIn": []
+    },
+    {
+      "source": "卒仔",
+      "latin": "Chut Zai",
+      "kind": "character",
+      "inGlossary": false,
+      "seenIn": [
+        317
       ]
     }
   ]

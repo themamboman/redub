@@ -28,7 +28,7 @@ export interface ChoralAudioFeatures {
   /** Mean spectral flatness of voiced frames (0–1). Chorus fills the spectrum. */
   spectralFlatness: number;
   voicedFrames: number;
-  /** Mean voiced F0 in Hz, for unattended male/female preset mapping. */
+  /** Mean voiced F0 in Hz. */
   meanF0Hz: number;
 }
 
