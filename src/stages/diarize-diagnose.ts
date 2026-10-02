@@ -18,7 +18,7 @@ import { loadConfig, resolveEmbedPython } from '../core/config.js';
 import { readPcmF32Stereo } from '../core/ffmpeg.js';
 import { log, RedubError } from '../core/log.js';
 import { Project } from '../core/project.js';
-import { runPython } from '../core/python.js';
+import { runPython, setupVenvCommand } from '../core/python.js';
 import {
   EMBED_DISTANCE_THRESHOLD,
   FEMALE_F0_MIN_HZ,
@@ -126,7 +126,7 @@ export async function diarizeDiagnoseCommand(name: string): Promise<void> {
   if (!python) {
     throw new RedubError(
       'Speaker-embedding venv is missing.',
-      'Build it with: .\\python\\setup_venv.ps1 -Embed',
+      `Build it with: ${setupVenvCommand('embed')}`,
     );
   }
   const segments = SegmentsFileSchema.parse(JSON.parse(await readFile(project.segmentsPath, 'utf8')));

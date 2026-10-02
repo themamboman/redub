@@ -2,6 +2,8 @@
 #
 # Installed into its own environment, python/.venv-whisper:
 #   .\python\setup_venv.ps1 -Whisper
+# On Linux (python/.venv-whisper-linux):
+#   python/setup_venv.sh --whisper
 #
 # Kept separate from the separation environment on purpose. faster-whisper
 # declares an unconditional `onnxruntime<2,>=1.14` dependency for its VAD, and

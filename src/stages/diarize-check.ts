@@ -18,7 +18,7 @@ import { resolveEndpoints } from '../core/endpoints.js';
 import { meanVolumeDb } from '../core/ffmpeg.js';
 import { log, RedubError } from '../core/log.js';
 import { Project } from '../core/project.js';
-import { runPython } from '../core/python.js';
+import { runPython, setupVenvCommand } from '../core/python.js';
 import { asrObjectKey, missingStorageVars, openStorage } from '../core/storage.js';
 import { parseKind } from '../core/nonverbal.js';
 import { SegmentsFileSchema, type Segment } from '../schema/segments.js';
@@ -155,7 +155,7 @@ async function runEmbeddings(project: Project): Promise<EmbedFile> {
   if (!python) {
     throw new RedubError(
       'Speaker-embedding venv is missing.',
-      'Build it with: .\\python\\setup_venv.ps1 -Embed',
+      `Build it with: ${setupVenvCommand('embed')}`,
     );
   }
   const tc = await getToolchain(config.ffmpeg);

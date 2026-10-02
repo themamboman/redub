@@ -102,14 +102,29 @@ export function resetConfigCache(): void {
   cache = undefined;
 }
 
+/**
+ * Directories that may hold the venv for this platform, preferred first.
+ *
+ * The repo is shared with Windows on an NTFS drive, so off Windows the
+ * configured directory (python/.venv) is usually the Windows environment.
+ * setup_venv.sh builds the Linux one beside it with a -linux suffix.
+ */
+export function venvDirCandidates(venvDir: string): string[] {
+  const venv = resolve(repoRoot(), venvDir);
+  return process.platform === 'win32' ? [venv] : [`${venv}-linux`, venv];
+}
+
 /** The interpreter inside a venv directory, if that venv exists. */
 export function venvPython(venvDir: string): string | undefined {
-  const venv = resolve(repoRoot(), venvDir);
-  const candidates =
-    process.platform === 'win32'
-      ? [join(venv, 'Scripts', 'python.exe')]
-      : [join(venv, 'bin', 'python3'), join(venv, 'bin', 'python')];
-  return candidates.find((c) => existsSync(c));
+  for (const venv of venvDirCandidates(venvDir)) {
+    const candidates =
+      process.platform === 'win32'
+        ? [join(venv, 'Scripts', 'python.exe')]
+        : [join(venv, 'bin', 'python3'), join(venv, 'bin', 'python')];
+    const found = candidates.find((c) => existsSync(c));
+    if (found) return found;
+  }
+  return undefined;
 }
 
 /** Resolve the Python interpreter: env, then config, then the venv, then PATH. */

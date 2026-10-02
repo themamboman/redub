@@ -1,6 +1,9 @@
 # redub Python dependencies: stem separation (stage 3).
 #
-# Build this environment with python/setup_venv.ps1 rather than pip directly.
+# Build this environment with python/setup_venv.ps1 (Windows) or
+# python/setup_venv.sh (Linux, CPU only, python/.venv-linux) rather than pip
+# directly. The Linux script installs torch from the PyTorch CPU index first,
+# because the default PyPI Linux wheel bundles CUDA.
 #
 # The optional local-ASR fallback lives in a SEPARATE environment
 # (python/.venv-whisper, see requirements-whisper.txt) specifically to keep this

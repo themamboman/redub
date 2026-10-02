@@ -2,6 +2,8 @@
 #
 # Installed into its own environment, python/.venv-embed:
 #   .\python\setup_venv.ps1 -Embed
+# On Linux (python/.venv-embed-linux):
+#   python/setup_venv.sh --embed
 #
 # Isolated from the DirectML separation venv. SpeechBrain/ECAPA pulls CPU
 # torch; onnxruntime-directml cannot share a site-packages with that stack.

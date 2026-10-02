@@ -17,7 +17,7 @@ import { resolveEndpoints } from '../core/endpoints.js';
 import { log, RedubError } from '../core/log.js';
 import { withRetry } from '../core/pool.js';
 import { Project } from '../core/project.js';
-import { runPython } from '../core/python.js';
+import { runPython, setupVenvCommand } from '../core/python.js';
 import {
   childrenForSegment,
   majorityTurnSpeaker,
@@ -118,7 +118,7 @@ export async function resegmentCommand(
   const pyPython = resolvePyannotePython(config);
   const embedPython = resolveEmbedPython(config);
   if (!embedPython) {
-    throw new RedubError('Speaker-embedding venv is missing.', 'Build it with: .\\python\\setup_venv.ps1 -Embed');
+    throw new RedubError('Speaker-embedding venv is missing.', `Build it with: ${setupVenvCommand('embed')}`);
   }
 
   const audioForPyannote = existsSync(project.asrInputPath) ? project.asrInputPath : project.dialoguePath;
