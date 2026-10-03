@@ -20,6 +20,7 @@ import {
 } from '../core/ffmpeg.js';
 import { withProjectLock } from '../core/lock.js';
 import { log, RedubError } from '../core/log.js';
+import { localMediaPath } from '../core/path-map.js';
 import { Project, shouldSkip } from '../core/project.js';
 import { loadTranslatedWithFreshSpeakers } from '../core/translated.js';
 import { fittedWavPath } from './fit.js';
@@ -375,12 +376,13 @@ async function runMix(
     );
     log.info('wrote English mix', { path: project.dubWavPath });
 
-    const original = existsSync(project.audioPath) ? project.audioPath : state.workingVideo;
+    const video = localMediaPath(state.workingVideo);
+    const original = existsSync(project.audioPath) ? project.audioPath : video;
     await ffmpeg(
       [
         '-y',
         '-i',
-        state.workingVideo,
+        video,
         '-i',
         project.dubWavPath,
         '-i',

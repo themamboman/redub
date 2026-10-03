@@ -108,9 +108,20 @@
     "$comment": [
       "minScore 45 was calibrated on the zu3 cult chant only. It is not held-out",
       "validated; retune after a second independent chant. detect-group --min-score",
-      "overrides this value. Detection never sets kind=group."
+      "overrides this value. Detection never sets kind=group.",
+      "autoApply: unattended runs and `redub group-auto` set kind=group only for a",
+      "role=crowd row with score >= minParentScore AND audio points >= minAudioPoints",
+      "(text cues alone reach 60 on single speakers). Split-suggest children become",
+      "group-synth at score >= minChildScore; the rest stay speech. Calibrated on the",
+      "same Zu chant only; provisional."
     ],
-    "minScore": 45
+    "minScore": 45,
+    "autoApply": {
+      "enabled": true,
+      "minParentScore": 75,
+      "minAudioPoints": 20,
+      "minChildScore": 90
+    }
   },
 
   "oss": {

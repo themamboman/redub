@@ -285,7 +285,17 @@ async function syncTranslatedSpeakers(project: Project, segments: Segment[]): Pr
 }
 
 export async function writeReviewCsv(project: Project, segments: Segment[]): Promise<void> {
-  const csv = toCsv(
+  await writeFile(project.reviewCsvPath, reviewCsvText(segments), 'utf8');
+}
+
+/** The review CSV that `redub review --force` would write, with speaker names applied. */
+export async function currentReviewCsvText(project: Project): Promise<string> {
+  const segments = await readSegments(project);
+  return reviewCsvText(applySpeakerMap(segments, await readSpeakerMap(project)));
+}
+
+export function reviewCsvText(segments: Segment[]): string {
+  return toCsv(
     [...REVIEW_COLUMNS],
     segments.map((s) => [
       s.id,
@@ -301,5 +311,4 @@ export async function writeReviewCsv(project: Project, segments: Segment[]): Pro
       s.repeat_of === undefined ? '' : s.repeat_of,
     ]),
   );
-  await writeFile(project.reviewCsvPath, csv, 'utf8');
 }

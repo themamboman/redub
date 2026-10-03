@@ -61,12 +61,21 @@ const BatchSchema = z.object({
     .optional(),
 });
 
-export async function translateCommand(name: string, opts: { force?: boolean }): Promise<void> {
+export async function translateCommand(
+  name: string,
+  opts: { force?: boolean; missing?: boolean },
+): Promise<void> {
   const project = new Project(name);
   await project.readState();
   const { config, models, glossary } = await loadConfig();
 
-  if (await shouldSkip(project, 'translate', [project.translatedPath], opts.force ?? false)) {
+  if (opts.force && opts.missing) {
+    throw new RedubError('Pass --force or --missing, not both.');
+  }
+  if (
+    !opts.missing &&
+    (await shouldSkip(project, 'translate', [project.translatedPath], opts.force ?? false))
+  ) {
     log.info('translate already done, skipping', { hint: 'pass --force to redo' });
     return;
   }
@@ -107,9 +116,15 @@ export async function translateCommand(name: string, opts: { force?: boolean }):
     try {
       const prev = TranslatedFileSchema.parse(JSON.parse(await readFile(project.translatedPath, 'utf8')));
       for (const line of prev) {
-        if (line.text_en.trim()) existingById.set(line.id, line);
+        // --missing keeps deliberately silent lines too; only absent ids are redone.
+        if (opts.missing || line.text_en.trim()) existingById.set(line.id, line);
       }
-      log.info('translate resume: keeping lines that already have English', { kept: existingById.size });
+      log.info(
+        opts.missing
+          ? 'translate --missing: keeping every line already in translated.json'
+          : 'translate resume: keeping lines that already have English',
+        { kept: existingById.size },
+      );
     } catch {
       log.warn('translated.json unreadable; translating from scratch');
     }

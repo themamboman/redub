@@ -113,6 +113,20 @@ export const ConfigSchema = z.object({
        * zu3 cult chant only and is not held-out validated.
        */
       minScore: z.number().min(0).max(100).default(45),
+      /**
+       * Unattended runs set kind=group (with split-suggest children) only for a
+       * role=crowd row at or above minParentScore with at least minAudioPoints
+       * of multi-voice audio evidence; children become group-synth at or above
+       * minChildScore. Calibrated on one chant; provisional.
+       */
+      autoApply: z
+        .object({
+          enabled: z.boolean().default(true),
+          minParentScore: z.number().min(0).max(100).default(75),
+          minAudioPoints: z.number().min(0).max(40).default(20),
+          minChildScore: z.number().min(0).max(100).default(90),
+        })
+        .default({}),
     })
     .default({ minScore: 45 }),
   oss: z

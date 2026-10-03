@@ -14,6 +14,7 @@ import { loadFailures } from '../core/failures.js';
 import { STAGES, type StageName } from '../schema/state.js';
 import { extractCommand } from './extract.js';
 import { fitCommand } from './fit.js';
+import { applyAutoGroupToReviewCsv, autoGroupThresholds } from './group-auto.js';
 import { mixCommand } from './mix.js';
 import { importReviewCommand, reviewCommand } from './review.js';
 import { separateCommand } from './separate.js';
@@ -82,6 +83,10 @@ async function runStage(
       return;
     case 'review': {
       await reviewCommand(name, { force });
+      if (unattended) {
+        const t = await autoGroupThresholds();
+        if (t) await applyAutoGroupToReviewCsv(project, t);
+      }
       if (!(await project.isStageComplete('review')) || force || unattended) {
         log.info('importing the review CSV so the rest of the run can continue');
         await importReviewCommand(name);

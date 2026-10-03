@@ -11,6 +11,7 @@ import { exportPerLineSamples } from '../asr/speakers.js';
 import { loadConfig } from '../core/config.js';
 import { ffmpeg } from '../core/ffmpeg.js';
 import { log, RedubError } from '../core/log.js';
+import { localMediaPath } from '../core/path-map.js';
 import { Project } from '../core/project.js';
 import {
   applyPyannoteVoiceGroups,
@@ -148,7 +149,9 @@ async function listenLocal(server: http.Server, port: number): Promise<number> {
 async function ensurePreviewMp4(project: Project, cfg: { ffmpegPath?: string | null }): Promise<string> {
   const out = project.reviewPreviewPath;
   if (existsSync(out)) return out;
-  const src = existsSync(project.clipPath) ? project.clipPath : (await project.readState()).workingVideo;
+  const src = existsSync(project.clipPath)
+    ? project.clipPath
+    : localMediaPath((await project.readState()).workingVideo);
   if (!existsSync(src)) {
     throw new RedubError(`No video at ${src}.`);
   }

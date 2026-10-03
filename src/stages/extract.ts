@@ -7,6 +7,7 @@ import { stat } from 'node:fs/promises';
 import { loadConfig } from '../core/config.js';
 import { duration, ffmpeg } from '../core/ffmpeg.js';
 import { log } from '../core/log.js';
+import { localMediaPath } from '../core/path-map.js';
 import { Project, shouldSkip } from '../core/project.js';
 import { fmtDuration } from './init.js';
 
@@ -39,7 +40,7 @@ export async function extractCommand(name: string, opts: { force?: boolean }): P
     [
       '-y',
       '-i',
-      state.workingVideo,
+      localMediaPath(state.workingVideo),
       '-map',
       mapArg,
       '-vn',
@@ -106,7 +107,7 @@ export async function extractReferenceCommand(
     [
       '-y',
       '-i',
-      state.source.path,
+      localMediaPath(state.source.path),
       '-map',
       `0:${opts.audioTrack}`,
       '-vn',

@@ -14,6 +14,7 @@ import { resolveEndpoints } from '../core/endpoints.js';
 import { ffmpeg } from '../core/ffmpeg.js';
 import { classifySiniticLanguage, languageFromQwen3Sync } from '../core/language-id.js';
 import { log, RedubError } from '../core/log.js';
+import { localMediaPath } from '../core/path-map.js';
 import { withRetry } from '../core/pool.js';
 import { Project } from '../core/project.js';
 import { postJson } from '../core/dashscope.js';
@@ -45,7 +46,7 @@ export async function detectLanguageCommand(
       ? project.audioPath
       : existsSync(project.dialoguePath)
         ? project.dialoguePath
-        : state.workingVideo;
+        : localMediaPath(state.workingVideo);
   if (!source) {
     throw new RedubError('Nothing to sample. Run extract first, or keep the working video on disk.');
   }
